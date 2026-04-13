@@ -1,0 +1,37 @@
+[
+  {
+    "id": "web-education-ai-001",
+    "title": "Digital Learning and Artificial Intelligence",
+    "type": "sample-web",
+    "url": "https://example.edu/digital-learning-ai",
+    "content": "Artificial intelligence is transforming education by helping teachers personalize lessons, evaluate student progress, and create adaptive learning pathways. When used responsibly, AI tools can support feedback, accessibility, and student engagement while keeping educators at the center of decision making."
+  },
+  {
+    "id": "web-climate-002",
+    "title": "Climate Change and Renewable Energy",
+    "type": "sample-web",
+    "url": "https://example.org/climate-renewables",
+    "content": "Renewable energy sources such as solar and wind power are essential for reducing greenhouse gas emissions. Communities that invest in clean energy infrastructure can lower dependence on fossil fuels, improve air quality, and build more resilient local economies."
+  },
+  {
+    "id": "paper-productivity-003",
+    "title": "Remote Work Productivity Study",
+    "type": "sample-paper",
+    "url": "https://example.com/remote-work-study",
+    "content": "Remote work can improve productivity when teams establish clear communication norms, protect deep work time, and measure outcomes instead of hours online. However, organizations must also address isolation, meeting overload, and uneven access to quiet work environments."
+  },
+  {
+    "id": "article-health-004",
+    "title": "Public Health Communication",
+    "type": "sample-article",
+    "url": "https://example.net/public-health-communication",
+    "content": "Effective public health communication depends on trust, clarity, and consistent messaging. People are more likely to follow health guidance when recommendations are specific, transparent about uncertainty, and delivered through channels they already use."
+  },
+  {
+    "id": "blog-writing-005",
+    "title": "Writing Natural Web Copy",
+    "type": "sample-blog",
+    "url": "https://example.dev/natural-web-copy",
+    "content": "Natural writing usually sounds specific, varied, and grounded in real context. Strong copy avoids generic filler, changes sentence rhythm, uses concrete nouns, and speaks directly to the reader without sounding overly polished or mechanical."
+  }
+]

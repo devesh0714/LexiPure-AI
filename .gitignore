@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# env files
+.env
+.env.local
+
+# build outputs
+dist/
+build/
+
+# logs
+npm-debug.log*
+
+# misc
+.DS_Store
+
+# optional (dev files)
+.vscode/
+
+# optional (data file - if not needed in repo)
+server/src/data/history.json
