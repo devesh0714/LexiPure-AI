@@ -1,19 +1,26 @@
-<<<<<<< HEAD
-# LexiPure-AI
-Built a full-stack MERN platform using NLP (cosine/Jaccard similarity) and Ollama LLM to detect plagiarism, highlight duplicated content, and rewrite text into natural, human-like language with real-time insights and smooth animated UI.
-=======
-# AI Plagiarism Checker + Text Humanizer Platform
+# LexiPure AI
 
-A complete local full-stack platform for checking text originality, highlighting duplicated passages, generating AI-writing insights, and rewriting text with Ollama.
+LexiPure AI is a full-stack writing assistant for plagiarism checks, duplicated-passage highlighting, AI-writing insights, and natural text rewriting.
+
+The app now supports OpenRouter as the hosted AI provider while keeping Ollama available for local development or fallback use.
+
+## Features
+
+- Plagiarism checking against local reference documents
+- Highlighted duplicated passages
+- Humanized rewrites through the AI rewrite engine
+- Local fallback rewrite when the AI engine is unavailable
+- Usage reward points for completed checks and rewrites
+- Recent checks and recent rewards
+- TXT and PDF upload support
 
 ## Tech Stack
 
 - Frontend: React, Vite, Tailwind CSS, Framer Motion
-- Backend: Node.js, Express, MVC structure
-- AI: Ollama local LLM
-- Uploads: TXT and PDF support
-- Similarity: Cosine similarity plus Jaccard shingle matching
-- Bonus features: copy-to-clipboard, recent check history
+- Backend: Node.js, Express
+- AI: OpenRouter hosted models, with optional local Ollama support
+- Similarity: cosine similarity plus Jaccard shingle matching
+- Storage: file-backed local history and browser-local reward profile
 
 ## Project Structure
 
@@ -23,80 +30,25 @@ A complete local full-stack platform for checking text originality, highlighting
 |   +-- src/
 |   |   +-- api/
 |   |   +-- components/
-|   |   |   +-- HighlightedText.jsx
-|   |   |   +-- HumanizedOutput.jsx
-|   |   |   +-- Loader.jsx
-|   |   |   +-- ResultDisplay.jsx
-|   |   |   +-- TextInput.jsx
 |   |   +-- pages/
-|   |   |   +-- Home.jsx
 |   |   +-- styles/
-|   +-- package.json
 +-- server/
 |   +-- src/
 |   |   +-- controllers/
 |   |   +-- data/
-|   |   |   +-- sampleDocuments.json
 |   |   +-- middleware/
 |   |   +-- models/
 |   |   +-- routes/
 |   |   +-- services/
-|   |   |   +-- aiService.js
-|   |   |   +-- similarityService.js
-|   |   |   +-- textStatsService.js
 |   |   +-- app.js
 |   |   +-- server.js
-|   +-- package.json
 +-- .env.example
 +-- package.json
 ```
 
-## Ollama Setup
-
-Install Ollama from the official site, then pull a local model:
-
-```bash
-ollama pull llama3.1
-ollama serve
-```
-
-The backend calls:
-
-```txt
-http://localhost:11434/api/generate
-```
-
-Default model:
-
-```txt
-llama3.1
-```
-
-You can change it in `server/.env`:
-
-```env
-OLLAMA_MODEL=llama3.1
-OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_ALLOW_FALLBACK=true
-```
-
-Humanizer prompt used by the backend:
-
-```txt
-Rewrite the following text to sound natural, human-written, and less robotic. Keep meaning same but improve flow and variation.
-```
-
-AI insight prompt used by the backend:
-
-```txt
-Analyze whether the following text appears AI-generated. Explain why in concise bullets and provide practical improvement suggestions.
-```
-
-If Ollama is not running and `OLLAMA_ALLOW_FALLBACK=true`, the app returns a lightweight local rewrite fallback so the UI remains usable during development.
-
 ## Run Locally
 
-From the project root:
+Install dependencies from the project root:
 
 ```bash
 npm run install:all
@@ -109,19 +61,28 @@ cp server/.env.example server/.env
 cp .env.example client/.env
 ```
 
-Start Ollama in a separate terminal:
+Add your OpenRouter key to `server/.env` or the project root `.env`:
+
+```env
+AI_PROVIDER=openrouter
+OPENROUTER_API_KEY=your_openrouter_key_here
+OPENROUTER_MODEL=google/gemma-4-26b-a4b-it:free
+```
+
+Ollama is optional now. Use it only if you want a local fallback or local-only development:
 
 ```bash
+ollama pull llama3:latest
 ollama serve
 ```
 
-Run the full app:
+Run the app:
 
 ```bash
 npm run dev
 ```
 
-Open:
+Open the frontend:
 
 ```txt
 http://localhost:5173
@@ -133,15 +94,36 @@ Backend health check:
 http://localhost:5057/health
 ```
 
-## API Routes
+## Environment
 
-```txt
-POST /analyze
-POST /humanize
-GET  /history
+Server settings:
+
+```env
+PORT=5057
+CLIENT_ORIGIN=http://localhost:5173
+AI_PROVIDER=openrouter
+AI_REQUEST_TIMEOUT_MS=30000
+AI_ALLOW_FALLBACK=true
+OPENROUTER_API_KEY=
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+OPENROUTER_MODEL=google/gemma-4-26b-a4b-it:free
+OPENROUTER_SITE_URL=http://localhost:5173
+OPENROUTER_APP_NAME=LexiPure AI
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3:latest
+OLLAMA_ALLOW_FALLBACK=true
+HOSTED_AI_API_KEY=
 ```
 
-The same routes are also available under `/api`:
+Client setting:
+
+```env
+VITE_API_BASE_URL=http://localhost:5057
+```
+
+`AI_PROVIDER=openrouter` uses OpenRouter's OpenAI-compatible chat completions API. Keep the API key on the server only; never put it in a client-side `VITE_` variable.
+
+## API Routes
 
 ```txt
 POST /api/analyze
@@ -149,29 +131,43 @@ POST /api/humanize
 GET  /api/history
 ```
 
-Both `/analyze` and `/humanize` accept multipart form data:
+The same routes also exist without `/api`:
+
+```txt
+POST /analyze
+POST /humanize
+GET  /history
+```
+
+`/analyze` and `/humanize` accept multipart form data:
 
 ```txt
 text: string
 file: optional TXT or PDF file
 ```
 
-## How Plagiarism Checking Works
+## Reward Points
 
-The backend compares the submitted text to the local reference dataset in `server/src/data/sampleDocuments.json`.
+Rewards are local-profile points stored in the browser:
 
-It calculates:
+- Successful plagiarism check: 10 points
+- Successful humanized rewrite: 15 points
+- Failed requests do not award points
 
-- Cosine similarity over token frequency vectors
-- Jaccard similarity over word shingles
-- Sentence-level duplicated passage matches for highlighting
+This is a friendly usage system, not a spendable credit or billing system.
 
-You can add more reference data by creating `server/src/data/customDocuments.json` with the same shape as `sampleDocuments.json`.
+## AI Provider Notes
+
+OpenRouter is the hosted provider:
+
+- `OPENROUTER_API_KEY` authenticates server requests.
+- `OPENROUTER_MODEL` controls which model OpenRouter uses.
+- `OPENROUTER_SITE_URL` and `OPENROUTER_APP_NAME` are optional attribution headers.
+- Set `AI_PROVIDER=ollama` to switch back to local Ollama without changing frontend code.
 
 ## Production Notes
 
-- Replace the sample document dataset with your own indexed corpus or search provider for real-world scale.
-- Put the server behind HTTPS and configure `CLIENT_ORIGIN` for your deployed frontend.
-- Keep Ollama on a private network or behind protected infrastructure.
-- Use persistent storage for history if you want cross-machine or multi-user audit trails.
->>>>>>> 4c52e12 (Humanize it now)
+- Deploy the server behind HTTPS.
+- Set `CLIENT_ORIGIN` to the deployed frontend origin.
+- Replace local JSON reference documents with a real indexed corpus for large-scale plagiarism checking.
+- Add authentication and database-backed points if rewards should follow users across devices.

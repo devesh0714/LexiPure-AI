@@ -6,7 +6,11 @@ export default function HumanizedOutput({ result }) {
   const [copied, setCopied] = useState(false);
 
   if (!result?.rewrittenText) {
-    return <p className="text-sm text-fuchsia-900/70">Use the humanizer to rewrite the draft in a more natural voice.</p>;
+    return (
+      <p className="rounded-lg border border-fuchsia-100 bg-white/62 p-4 text-sm text-fuchsia-900/70">
+        Use the humanizer to rewrite the draft in a more natural voice.
+      </p>
+    );
   }
 
   async function copyText() {
@@ -19,7 +23,7 @@ export default function HumanizedOutput({ result }) {
     <div>
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm font-semibold text-fuchsia-800">
-          Provider: {result.provider}
+          AI engine: {result.provider}
           {result.usedFallback ? ' fallback' : ''}
         </p>
         <motion.button

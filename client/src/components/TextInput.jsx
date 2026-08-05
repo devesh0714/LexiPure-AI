@@ -23,6 +23,7 @@ export default function TextInput({
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-fuchsia-700">Original Text</p>
           <h2 className="mt-1 text-2xl font-extrabold text-fuchsia-950">Paste or upload your draft</h2>
+          <p className="mt-1 text-sm text-fuchsia-900/70">Earn points when a check or rewrite finishes successfully.</p>
         </div>
         <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-fuchsia-200 bg-white/80 px-4 py-2 text-sm font-bold text-fuchsia-900 transition hover:border-fuchsia-400 hover:bg-white">
           <Upload size={17} />
@@ -87,7 +88,7 @@ export default function TextInput({
           onClick={onAnalyze}
           disabled={isAnalyzing || isHumanizing || (!text.trim() && !file)}
         >
-          {isAnalyzing ? 'Checking originality...' : 'Check Plagiarism'}
+          {isAnalyzing ? 'Checking originality...' : 'Check Plagiarism +10'}
         </motion.button>
         <motion.button
           type="button"
@@ -97,7 +98,7 @@ export default function TextInput({
           onClick={onHumanize}
           disabled={isAnalyzing || isHumanizing || (!text.trim() && !file)}
         >
-          {isHumanizing ? 'Humanizing...' : 'Humanize Text'}
+          {isHumanizing ? 'Humanizing...' : 'Humanize Text +15'}
         </motion.button>
       </div>
     </motion.section>
